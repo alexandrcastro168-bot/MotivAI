@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>MotivAI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+:root{
+--bg:#050505;
+--card:#0d0d0d;
+--green:#00ff9d;
+--green2:#00c97b;
+--text:#ffffff;
+--muted:#9ca3af;
+--shadow:0 0 15px rgba(0,255,157,.35);
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow:hidden;
+height:100vh;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 20%, rgba(0,255,157,.08), transparent 15%),
+radial-gradient(circle at 80% 30%, rgba(0,255,157,.08), transparent 18%),
+radial-gradient(circle at 50% 80%, rgba(0,255,157,.07), transparent 20%);
+animation:bgMove 15s linear infinite;
+z-index:-2;
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+background-size:35px 35px;
+z-index:-1;
+}
+
+@keyframes bgMove{
+0%{transform:translate(0,0) rotate(0deg);}
+100%{transform:translate(-10%,-10%) rotate(360deg);}
+}
+
+.splash{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:9999;
+animation:fadeOut 1s ease forwards;
+animation-delay:2.3s;
+}
+
+.logo{
+font-size:48px;
+font-weight:700;
+color:var(--green);
+letter-spacing:3px;
+text-shadow:0 0 25px rgba(0,255,157,.7);
+animation:pulse 2s infinite;
+}
+
+.loading{
+margin-top:20px;
+width:180px;
+height:4px;
+background:#111;
+border-radius:50px;
+overflow:hidden;
+}
+
+.loading span{
+display:block;
+height:100%;
+width:0%;
+background:linear-gradient(90deg,var(--green),#00ffcc);
+animation:load 2s ease forwards;
+}
+
+@keyframes load{
+100%{width:100%;}
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.06);}
+}
+
+@keyframes fadeOut{
+to{
+opacity:0;
+visibility:hidden;
+}
+}
+
+.app{
+height:100vh;
+display:flex;
+flex-direction:column;
+padding:20px;
+overflow:auto;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:10px;
+}
+
+.brand{
+font-size:30px;
+font-weight:700;
+color:var(--green);
+text-shadow:0 0 15px rgba(0,255,157,.5);
+}
+
+.tag{
+font-size:13px;
+color:var(--muted);
+}
+
+.card{
+margin-top:40px;
+background:rgba(13,13,13,.88);
+border:1px solid rgba(0,255,157,.15);
+backdrop-filter:blur(14px);
+border-radius:28px;
+padding:30px 25px;
+box-shadow:
+0 0 20px rgba(0,255,157,.12),
+inset 0 0 20px rgba(255,255,255,.02);
+position:relative;
+overflow:hidden;
+animation:cardShow 1s ease;
+}
+
+.card::before{
+content:"";
+position:absolute;
+top:-100px;
+right:-100px;
+width:200px;
+height:200px;
+background:radial-gradient(circle, rgba(0,255,157,.18), transparent 70%);
+}
+
+@keyframes cardShow{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.category{
+display:inline-block;
+padding:8px 18px;
+border-radius:50px;
+background:rgba(0,255,157,.1);
+color:var(--green);
+font-size:13px;
+font-weight:600;
+margin-bottom:25px;
+border:1px solid rgba(0,255,157,.2);
+}
+
+.quote{
+font-size:24px;
+line-height:1.6;
+font-weight:500;
+min-height:180px;
+transition:.4s;
+}
+
+.fade{
+animation:fade .5s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.actions{
+display:flex;
+gap:12px;
+margin-top:28px;
+flex-wrap:wrap;
+}
+
+.btn{
+flex:1;
+min-width:120px;
+padding:15px;
+border:none;
+border-radius:18px;
+font-weight:600;
+font-size:15px;
+cursor:pointer;
+transition:.25s;
+color:#000;
+background:linear-gradient(135deg,var(--green),#00ffcc);
+box-shadow:0 0 18px rgba(0,255,157,.35);
+}
+
+.btn:active{
+transform:scale(.96);
+}
+
+.btn.secondary{
+background:#101010;
+color:var(--green);
+border:1px solid rgba(0,255,157,.25);
+}
+
+.categories{
+margin-top:28px;
+display:flex;
+gap:12px;
+overflow:auto;
+padding-bottom:8px;
+}
+
+.categories::-webkit-scrollbar{
+display:none;
+}
+
+.cat-btn{
+white-space:nowrap;
+padding:13px 18px;
+background:#0f0f0f;
+border:1px solid rgba(0,255,157,.14);
+border-radius:16px;
+color:#d1d5db;
+font-weight:500;
+cursor:pointer;
+transition:.25s;
+}
+
+.cat-btn.active{
+background:rgba(0,255,157,.12);
+color:var(--green);
+box-shadow:0 0 12px rgba(0,255,157,.25);
+}
+
+.footer{
+margin-top:auto;
+text-align:center;
+padding:25px 10px 8px;
+color:#666;
+font-size:12px;
+}
+
+.glow{
+position:fixed;
+width:220px;
+height:220px;
+background:rgba(0,255,157,.08);
+filter:blur(80px);
+border-radius:50%;
+z-index:-1;
+animation:float 8s ease-in-out infinite;
+}
+
+.glow.one{
+top:-40px;
+left:-40px;
+}
+
+.glow.two{
+bottom:-50px;
+right:-40px;
+animation-delay:2s;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(30px);
+}
+}
+
+.toast{
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+background:#111;
+border:1px solid rgba(0,255,157,.25);
+color:var(--green);
+padding:14px 20px;
+border-radius:16px;
+font-size:14px;
+opacity:0;
+pointer-events:none;
+transition:.4s;
+box-shadow:0 0 15px rgba(0,255,157,.15);
+}
+
+.toast.show{
+opacity:1;
+bottom:40px;
+}
+
+@media(max-width:480px){
+
+.quote{
+font-size:21px;
+min-height:210px;
+}
+
+.card{
+padding:25px 20px;
+}
+
+.brand{
+font-size:26px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="splash">
+<div class="logo">MotivAI</div>
+<div class="loading"><span></span></div>
+</div>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="app">
+
+<div class="top">
+<div>
+<div class="brand">MotivAI</div>
+<div class="tag">Seu combustível mental diário</div>
+</div>
+</div>
+
+<div class="card">
+
+<div class="category" id="currentCategory">Mindset</div>
+
+<div class="quote fade" id="quote">
+Carregando motivação...
+</div>
+
+<div class="actions">
+<button class="btn" id="newBtn">⚡ Nova Frase</button>
+<button class="btn secondary" id="copyBtn">📋 Copiar</button>
+<button class="btn secondary" id="shareBtn">🚀 Compartilhar</button>
+</div>
+
+<div class="categories">
+
+<button class="cat-btn active" data-cat="Mindset">🧠 Mindset</button>
+
+<button class="cat-btn" data-cat="Dinheiro">💰 Dinheiro</button>
+
+<button class="cat-btn" data-cat="Disciplina">🔥 Disciplina</button>
+
+<button class="cat-btn" data-cat="Sucesso">🏆 Sucesso</button>
+
+<button class="cat-btn" data-cat="Estudos">📚 Estudos</button>
+
+</div>
+
+</div>
+
+<div class="footer">
+MOTIVAI • FUTURE MIND EXPERIENCE
+</div>
+
+</div>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+
+const frases = {
+
+Mindset:[
+"A mente forte transforma problemas em combustível.",
+"Você se torna aquilo que repete diariamente.",
+"Seu futuro depende da sua mentalidade atual.",
+"Pessoas comuns pensam no agora. Visionários pensam no próximo nível.",
+"O impossível só existe até alguém fazer.",
+"Seu cérebro é sua maior arma.",
+"Quem domina a mente domina o jogo.",
+"Pensamentos criam realidades.",
+"Seu foco decide seu destino.",
+"Quem acredita primeiro conquista primeiro."
+],
+
+Dinheiro:[
+"Dinheiro respeita disciplina.",
+"Rico é quem aprende enquanto os outros dormem.",
+"Quem entende valor nunca depende de sorte.",
+"Seu salário não define sua riqueza. Sua mente define.",
+"Grandes resultados nascem de pequenas decisões.",
+"Dinheiro é consequência de utilidade.",
+"Aprenda a construir, não apenas consumir.",
+"Liberdade financeira começa no autocontrole.",
+"O dinheiro gosta de pessoas inteligentes e persistentes.",
+"Seu esforço de hoje pode mudar gerações."
+],
+
+Disciplina:[
+"Disciplina vence motivação.",
+"Continue mesmo sem vontade.",
+"O sucesso ama consistência.",
+"Seu futuro está escondido na sua rotina.",
+"Foco agora. Resultado depois.",
+"Os fortes treinam nos dias difíceis.",
+"Quem controla hábitos controla a vida.",
+"A dor da disciplina vale mais que a dor do arrependimento.",
+"Faça o necessário até virar automático.",
+"Sem disciplina, talento morre."
+],
+
+Sucesso:[
+"Sucesso é repetição inteligente.",
+"Grandes sonhos exigem coragem.",
+"Seu nome pode virar marca.",
+"Você nasceu para ir além.",
+"Cada passo importa.",
+"O topo pertence aos persistentes.",
+"Resultados falam mais que desculpas.",
+"Não pare até sentir orgulho.",
+"Você está mais perto do que imagina.",
+"Quem evolui diariamente se torna imparável."
+],
+
+Estudos:[
+"Estudar hoje é dominar amanhã.",
+"Conhecimento é poder silencioso.",
+"Cada página lida aproxima você do próximo nível.",
+"O esforço mental cria liberdade.",
+"Aprender muda destinos.",
+"Seu cérebro é investimento.",
+"Quem estuda cresce mesmo em silêncio.",
+"Disciplina nos estudos cria oportunidades.",
+"O conhecimento abre portas invisíveis.",
+"Aprender é evoluir."
+]
+
+};
+
+let categoriaAtual = "Mindset";
+
+const quote = document.getElementById("quote");
+const currentCategory = document.getElementById("currentCategory");
+
+function vibrar(){
+if(navigator.vibrate){
+navigator.vibrate(30);
+}
+}
+
+function mostrarToast(texto){
+const toast = document.getElementById("toast");
+toast.innerText = texto;
+toast.classList.add("show");
+
+setTimeout(()=>{
+toast.classList.remove("show");
+},2000);
+}
+
+function fraseDoDia(lista){
+const hoje = new Date();
+const numero = hoje.getDate() + hoje.getMonth() + hoje.getFullYear();
+return lista[numero % lista.length];
+}
+
+function gerarFrase(automatico=false){
+
+const lista = frases[categoriaAtual];
+
+let frase;
+
+if(automatico){
+frase = fraseDoDia(lista);
+}else{
+frase = lista[Math.floor(Math.random()*lista.length)];
+}
+
+quote.classList.remove("fade");
+
+setTimeout(()=>{
+quote.innerText = frase;
+quote.classList.add("fade");
+},100);
+
+currentCategory.innerText = categoriaAtual;
+
+}
+
+gerarFrase(true);
+
+document.getElementById("newBtn").addEventListener("click",()=>{
+vibrar();
+gerarFrase();
+});
+
+document.getElementById("copyBtn").addEventListener("click",()=>{
+vibrar();
+
+navigator.clipboard.writeText(quote.innerText);
+
+mostrarToast("Frase copiada!");
+});
+
+document.getElementById("shareBtn").addEventListener("click", async()=>{
+
+vibrar();
+
+if(navigator.share){
+
+try{
+
+await navigator.share({
+title:"MotivAI",
+text:quote.innerText
+});
+
+}catch(e){}
+
+}else{
+
+navigator.clipboard.writeText(quote.innerText);
+
+mostrarToast("Frase copiada para compartilhar!");
+
+}
+
+});
+
+document.querySelectorAll(".cat-btn").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+vibrar();
+
+document.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active"));
+
+btn.classList.add("active");
+
+categoriaAtual = btn.dataset.cat;
+
+gerarFrase(true);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
